@@ -1,6 +1,6 @@
 # Plan Usage Gauge
 
-[![Build status](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
+[![Build status](https://github.com/nthnn/gnome-claude-gauge/actions/workflows/build.yml/badge.svg)](https://github.com/nthnn/gnome-claude-gauge/actions/workflows/build.yml)
 
 A GNOME Shell extension that shows how much of your Claude plan limits you have used, for the account that is
 logged in to the **Claude Code CLI**.
@@ -17,8 +17,8 @@ The extension targets GNOME Shell 46–51 (see [Compatibility](#compatibility)).
 
 ### Download the build
 
-Every push to `main` runs the [Build workflow](../../actions/workflows/build.yml). It tests the code and uploads
-the finished extension bundle as an artifact.
+Every push to `main` runs the [Build workflow](https://github.com/nthnn/gnome-claude-gauge/actions/workflows/build.yml).
+It tests the code and uploads the finished extension bundle as an artifact.
 
 1. Open the latest successful run and download `plan-usage-gauge.shell-extension.zip` from its **Artifacts**
    section.
@@ -39,9 +39,11 @@ Preferences: `gnome-extensions prefs plan-usage-gauge@local`.
 
 ### Build from source
 
-This needs the `gnome-extensions` tool that ships with GNOME Shell. From the repository root:
+This needs the `gnome-extensions` tool that ships with GNOME Shell.
 
 ```sh
+git clone https://github.com/nthnn/gnome-claude-gauge.git
+cd gnome-claude-gauge
 mkdir -p dist
 gnome-extensions pack --force --out-dir=dist \
   --extra-source=lib --extra-source=ui --extra-source=icons \
