@@ -34,7 +34,8 @@ export class UsageClient {
 
         const retryAfter = Number.parseInt(message.get_response_headers().get_one('Retry-After') ?? '', 10);
         return {
-            status: message.get_status(),
+            // Not get_status(): it throws for codes missing from Soup.Status, and 429 is one of them.
+            status: message.status_code,
             body: new TextDecoder().decode(bytes.get_data()),
             retryAfterSeconds: Number.isNaN(retryAfter) ? null : retryAfter,
         };
