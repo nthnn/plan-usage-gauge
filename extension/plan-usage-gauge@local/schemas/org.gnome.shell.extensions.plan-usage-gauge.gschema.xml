@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.plan-usage-gauge" path="/org/gnome/shell/extensions/plan-usage-gauge/">
+    <key name="show-panel-percentage" type="b">
+      <default>false</default>
+      <summary>Show the highest usage next to the icon</summary>
+    </key>
+    <key name="refresh-minutes" type="u">
+      <range min="3" max="60"/>
+      <default>5</default>
+      <summary>Refresh interval in minutes</summary>
+      <description>How often the usage is requested. Anthropic rate-limits the endpoint, so the minimum is 3 minutes.</description>
+    </key>
+    <key name="config-dir" type="s">
+      <default>''</default>
+      <summary>Claude Code config directory</summary>
+      <description>Leave empty to use the CLAUDE_CONFIG_DIR environment variable or ~/.claude.</description>
+    </key>
+  </schema>
+</schemalist>

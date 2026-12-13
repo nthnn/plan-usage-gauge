@@ -1,0 +1,8 @@
+{
+  "uuid": "plan-usage-gauge@local",
+  "name": "Plan Usage Gauge",
+  "description": "Shows the 5-hour, weekly and Fable usage limits of the account that is logged in to the Claude Code CLI. The top-bar icon is greyed out while nobody is logged in.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.plan-usage-gauge",
+  "version-name": "1.0.0"
+}
