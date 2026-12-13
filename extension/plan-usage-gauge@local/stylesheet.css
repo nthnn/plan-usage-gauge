@@ -7,7 +7,7 @@
 .pug-panel-label.pug-critical { color: #ff7b63; }
 
 /* Dropdown */
-.pug-card { padding: 4px 6px; min-width: 280px; }
+.pug-card { padding: 6px 16px; min-width: 280px; }
 .pug-dim { color: #9a9996; }
 
 .pug-title-row { spacing: 8px; }

@@ -160,10 +160,9 @@ class GaugeIndicator extends PanelMenu.Button {
         this._addCard(footer);
     }
 
+    /** A plain actor like the Shell's own date menu uses: a menu item would grey its text out. */
     _addCard(actor) {
-        const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
-        item.add_child(actor);
-        this.menu.addMenuItem(item);
+        this.menu.box.add_child(actor);
     }
 
     _onOpenStateChanged(isOpen) {
