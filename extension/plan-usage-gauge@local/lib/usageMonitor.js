@@ -261,16 +261,28 @@ export class UsageMonitor {
         const identity = this._identity;
         this._publish({loading: true});
 
+        let response = null;
+        let failed = false;
         try {
-            const response = await this._client.fetchUsage(accessToken, this._cancellable);
-            if (identity === this._identity && !this._cancellable.is_cancelled())
-                this._handleResponse(response);
-        } catch (error) {
-            if (!isCancelled(error) && identity === this._identity)
-                this._fail({kind: 'network'}, NETWORK_RETRY_SECONDS);
-        } finally {
-            this._fetching = false;
+            response = await this._client.fetchUsage(accessToken, this._cancellable);
+        } catch {
+            failed = true;
         }
+        this._fetching = false;
+
+        if (this._cancellable.is_cancelled())
+            return;
+
+        if (identity !== this._identity) {
+            // The account changed while this request was in flight, and its own fetch was skipped meanwhile.
+            await this._check();
+            return;
+        }
+
+        if (failed)
+            this._fail({kind: 'network'}, NETWORK_RETRY_SECONDS);
+        else
+            this._handleResponse(response);
     }
 
     _handleResponse({status, body, retryAfterSeconds}) {
