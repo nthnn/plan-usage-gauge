@@ -1,5 +1,7 @@
 # Plan Usage Gauge
 
+[![Build status](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
+
 A GNOME Shell extension that shows how much of your Claude plan limits you have used, for the account that is
 logged in to the **Claude Code CLI**.
 
@@ -9,20 +11,46 @@ logged in to the **Claude Code CLI**.
   limit** (only when your plan reports one), each with a bar, the percentage and when it resets.
 - Plan badge (for example "Max 5×"), account e-mail, a refresh button, and a link to the usage page.
 
-## Install
+## Installation
 
-```sh
-gnome-extensions install --force plan-usage-gauge.shell-extension.zip
-```
+The extension targets GNOME Shell 46–51 (see [Compatibility](#compatibility)).
 
-Then log out and back in (on Wayland the Shell can't be restarted in place; on X11 press Alt+F2, type `r`, Enter),
-and enable it:
+### Download the build
 
-```sh
-gnome-extensions enable plan-usage-gauge@local
-```
+Every push to `main` runs the [Build workflow](../../actions/workflows/build.yml). It tests the code and uploads
+the finished extension bundle as an artifact.
+
+1. Open the latest successful run and download `plan-usage-gauge.shell-extension.zip` from its **Artifacts**
+   section.
+2. Install it:
+
+   ```sh
+   gnome-extensions install --force plan-usage-gauge.shell-extension.zip
+   ```
+
+3. Log out and back in. On Wayland the Shell can't be restarted in place; on X11 press Alt+F2, type `r`, Enter.
+4. Enable it:
+
+   ```sh
+   gnome-extensions enable plan-usage-gauge@local
+   ```
 
 Preferences: `gnome-extensions prefs plan-usage-gauge@local`.
+
+### Build from source
+
+This needs the `gnome-extensions` tool that ships with GNOME Shell. From the repository root:
+
+```sh
+mkdir -p dist
+gnome-extensions pack --force --out-dir=dist \
+  --extra-source=lib --extra-source=ui --extra-source=icons \
+  --schema=schemas/org.gnome.shell.extensions.plan-usage-gauge.gschema.xml \
+  extension/plan-usage-gauge@local
+gnome-extensions install --force dist/plan-usage-gauge@local.shell-extension.zip
+```
+
+Then log out and back in and enable the extension as above.
 
 ## How it works
 
