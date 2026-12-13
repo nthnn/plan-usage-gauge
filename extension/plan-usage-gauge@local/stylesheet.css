@@ -1,0 +1,40 @@
+/* Top bar */
+.pug-icon.pug-warning { color: #ffa348; }
+.pug-icon.pug-critical { color: #ff7b63; }
+
+.pug-panel-label { padding-left: 4px; font-weight: bold; }
+.pug-panel-label.pug-warning { color: #ffa348; }
+.pug-panel-label.pug-critical { color: #ff7b63; }
+
+/* Dropdown */
+.pug-card { padding: 4px 6px; min-width: 280px; }
+.pug-dim { color: #9a9996; }
+
+.pug-title-row { spacing: 8px; }
+.pug-title { font-weight: bold; font-size: 110%; }
+.pug-badge { font-size: 85%; font-weight: bold; padding: 1px 8px; border-radius: 99px; background-color: rgba(128, 128, 128, 0.3); }
+.pug-refresh { padding: 4px; }
+
+.pug-row { margin-top: 8px; }
+.pug-row:first-child { margin-top: 2px; }
+.pug-row-title { font-weight: bold; }
+.pug-row-percent { font-weight: bold; }
+.pug-row-caption { font-size: 90%; }
+
+.pug-bar {
+    -barlevel-height: 8px;
+    -barlevel-background-color: rgba(128, 128, 128, 0.35);
+    -barlevel-active-background-color: #62a0ea;
+    -barlevel-overdrive-color: #ff7b63;
+    -barlevel-border-width: 0;
+    -barlevel-overdrive-separator-width: 0;
+    margin: 5px 0 3px 0;
+}
+.pug-bar.pug-warning { -barlevel-active-background-color: #ffa348; }
+.pug-bar.pug-critical { -barlevel-active-background-color: #ff7b63; }
+
+.pug-banner { color: #ffa348; max-width: 280px; margin-bottom: 4px; }
+.pug-message { max-width: 280px; }
+
+.pug-footer { spacing: 6px; }
+.pug-link { padding: 3px 10px; font-size: 90%; }
