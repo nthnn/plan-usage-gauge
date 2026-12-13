@@ -1,0 +1,58 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run unit tests
+        run: node --test tests/logic.test.mjs
+
+      - name: Validate metadata and settings schema
+        working-directory: extension/plan-usage-gauge@local
+        run: |
+          node -e "
+            const meta = require('./metadata.json');
+            const missing = ['uuid', 'name', 'description', 'shell-version', 'settings-schema'].filter(key => !meta[key]);
+            if (missing.length > 0) {
+              console.error('metadata.json is missing: ' + missing.join(', '));
+              process.exit(1);
+            }
+            console.log('metadata.json ok: ' + meta.uuid + ' ' + meta['version-name']);
+          "
+          command -v glib-compile-schemas > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq libglib2.0-bin; }
+          glib-compile-schemas --strict --dry-run schemas
+          echo "settings schema ok"
+
+      - name: Build the extension bundle
+        working-directory: extension/plan-usage-gauge@local
+        run: |
+          mkdir -p ../../dist
+          zip -r -X ../../dist/plan-usage-gauge.shell-extension.zip \
+            metadata.json extension.js prefs.js stylesheet.css lib ui icons schemas/*.gschema.xml
+          unzip -tq ../../dist/plan-usage-gauge.shell-extension.zip
+          unzip -l ../../dist/plan-usage-gauge.shell-extension.zip
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/plan-usage-gauge.shell-extension.zip
+          archive: false
+          if-no-files-found: error
