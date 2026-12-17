@@ -11,6 +11,8 @@ logged in to the **Claude Code CLI**.
   limit** (only when your plan reports one), each with a bar, the percentage and when it resets.
 - Plan badge (for example "Max 5×"), account e-mail, a refresh button, and a link to the usage page.
 
+![Plan Usage Gauge: normal usage, logged out, and near the limits](assets/screenshot.png)
+
 ## Installation
 
 The extension targets GNOME Shell 46–51 (see [Compatibility](#compatibility)).
