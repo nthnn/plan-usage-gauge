@@ -75,18 +75,6 @@ in which case the dropdown shows what went wrong instead of numbers.
 | Refresh interval | 5 min | Minimum 3. The endpoint is rate-limited. |
 | Claude Code config directory | empty | Empty means `$CLAUDE_CONFIG_DIR`, else `~/.claude`. Set it if you export `CLAUDE_CONFIG_DIR` in a shell profile the desktop session doesn't read. |
 
-## Your icon
-
-The bundled icon is a generic terminal glyph, not Anthropic's. To use your own, put one of these in
-`~/.config/plan-usage-gauge/` (first match wins) and disable/enable the extension:
-
-1. `icon-symbolic.svg` – single-colour; the Shell theme recolours it like other top-bar icons
-2. `icon.svg`
-3. `icon.png`
-
-Whatever icon you use is dimmed and desaturated when logged out. The amber/red tint only applies to symbolic
-icons (option 1); a full-colour icon keeps its own colours.
-
 ## Privacy and terms — please read
 
 - The extension reads the OAuth access token from the credentials file and sends it only to
